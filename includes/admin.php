@@ -185,9 +185,13 @@ function next_external_css_loader_fetch_css_content( $url ) {
 	 */
 	$sslverify = apply_filters( 'next_external_css_loader_sslverify', true, $url );
 
-	$response = wp_remote_get( $url, array(
-		'timeout' => 10,
-		'sslverify' => $sslverify,
+	// Use wp_safe_remote_get() so that the server never fetches private,
+	// loopback or link-local addresses (e.g. cloud metadata endpoints),
+	// including via redirects, and cap the response size for the preview.
+	$response = wp_safe_remote_get( $url, array(
+		'timeout'             => 10,
+		'sslverify'           => $sslverify,
+		'limit_response_size' => 1024 * 1024,
 	) );
 
 	if ( is_wp_error( $response ) ) {

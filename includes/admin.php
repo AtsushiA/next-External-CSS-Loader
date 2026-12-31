@@ -200,6 +200,7 @@ function next_external_css_loader_fetch_css_content( $url ) {
 
 	$response_code = wp_remote_retrieve_response_code( $response );
 	if ( $response_code !== 200 ) {
+		/* translators: %d: HTTP status code. */
 		return new WP_Error( 'http_error', sprintf( __( 'HTTP エラー: %d', 'next-external-css-loader' ), $response_code ) );
 	}
 

@@ -3,7 +3,7 @@
  * Plugin Name: NExT External CSS Loader
  * Plugin URI: https://example.com
  * Description: 外部URLからCSSを読み込むプラグイン。オプション画面でURLを指定でき、強制ロードボタンで即座に読み込みできます。
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Author Name
  * Author URI: https://example.com
  * License: GPL v2 or later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEXT_EXTERNAL_CSS_LOADER_VERSION', '1.0.0' );
+define( 'NEXT_EXTERNAL_CSS_LOADER_VERSION', '1.0.1' );
 define( 'NEXT_EXTERNAL_CSS_LOADER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'NEXT_EXTERNAL_CSS_LOADER_URL', plugin_dir_url( __FILE__ ) );
 
